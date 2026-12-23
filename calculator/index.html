@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorie Calculator: daily calories, deficit and macros | Calori AI</title>
+<meta name="description" content="Free calorie calculator. Find your daily calorie needs (TDEE), a calorie deficit for weight loss and your protein, carb and fat targets.">
+<link rel="canonical" href="https://orkunhacilar.github.io/calori-legal/calculator/">
+<link rel="alternate" hreflang="en" href="https://orkunhacilar.github.io/calori-legal/calculator/">
+<link rel="alternate" hreflang="tr" href="https://orkunhacilar.github.io/calori-legal/hesapla/">
+<meta property="og:title" content="Calorie Calculator: daily calories, deficit and macros">
+<meta property="og:description" content="Free calorie calculator. Find your daily calorie needs (TDEE), a calorie deficit for weight loss and your protein, carb and fat targets.">
+<meta property="og:image" content="https://orkunhacilar.github.io/calori-legal/get/icon.png">
+<meta name="apple-itunes-app" content="app-id=6801797523">
+<link rel="icon" href="../get/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many calories should I eat to lose weight?", "acceptedAnswer": {"@type": "Answer", "text": "Start from your daily calories (TDEE) and subtract 300 to 500. That is a pace of about 0.25 to 0.5 kg a week, which most people can keep up."}}, {"@type": "Question", "name": "What is a calorie deficit?", "acceptedAnswer": {"@type": "Answer", "text": "Eating fewer calories than your body uses in a day. The gap is covered from stored energy."}}, {"@type": "Question", "name": "Is 1,200 calories a day too low?", "acceptedAnswer": {"@type": "Answer", "text": "For most adults it is the lowest sensible level, and for many it is too low. This calculator does not go below 1,200 for women or 1,500 for men."}}]}</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f1110; color: #fff; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 20px 56px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  header img { width: 40px; height: 40px; border-radius: 10px; }
+  header b { font-size: 17px; }
+  header a { margin-left: auto; color: #b8bdb4; font-size: 14px; }
+  h1 { font-size: 32px; letter-spacing: -0.03em; margin: 0 0 8px; }
+  h2 { font-size: 21px; letter-spacing: -0.02em; margin: 36px 0 10px; }
+  p, li { color: #cfd3cc; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  label { display: block; font-size: 13px; color: #b8bdb4; }
+  .wide { grid-column: 1 / -1; }
+  input, select { width: 100%; margin-top: 6px; padding: 13px 12px; border-radius: 12px; border: 1px solid #2c2f31;
+                   background: #1c1e20; color: #fff; font: inherit; }
+  button, a.cta { display: block; width: 100%; padding: 15px; border: 0; border-radius: 14px; background: #c8f53c;
+                   color: #0f1110; font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+  #result { margin-top: 20px; padding: 18px; border-radius: 18px; background: #1c1e20; }
+  #result[hidden] { display: none; }
+  .big { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: #c8f53c; line-height: 1.1; }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #2c2f31; color: #cfd3cc; }
+  .row b { color: #fff; }
+  .macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .macros div { padding: 12px; border-radius: 12px; background: #0f1110; }
+  .macros b { display: block; font-size: 20px; }
+  .macros span, .small { font-size: 13px; color: #b8bdb4; }
+  .warn { margin-top: 12px; font-size: 14px; color: #ffd27a; }
+  .box { margin-top: 36px; padding: 20px; border-radius: 18px; background: #1c1e20; }
+  .box h2 { margin-top: 0; }
+  #error { color: #ff9b8a; font-size: 14px; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../get/icon.png" alt="Calori AI" width="40" height="40"><b>Calori AI</b>
+    <a href="../hesapla/">Türkçe</a>
+  </header>
+  <h1>Calorie calculator</h1>
+  <p>Your daily calories, a sensible deficit and your macros, in one step. Nothing you type leaves this page.</p>
+  <form id="f" novalidate>
+    <label>Sex<select id="sex"><option value="f">Female</option><option value="m">Male</option></select></label>
+    <label>Age<input id="age" type="number" inputmode="numeric" min="18" max="90" placeholder="30"></label>
+    <label>Height (cm)<input id="height" type="number" inputmode="decimal" min="120" max="230" placeholder="170"></label>
+    <label>Weight (kg)<input id="weight" type="number" inputmode="decimal" min="35" max="300" placeholder="70"></label>
+    <label class="wide">Activity<select id="activity">
+      <option value="1.2">Mostly sitting</option><option value="1.375" selected>Light (1–3 workouts a week)</option><option value="1.55">Moderate (3–5 workouts a week)</option>
+      <option value="1.725">Very active (6–7 workouts a week)</option><option value="1.9">Physical job or two-a-days</option></select></label>
+    <label>Goal<select id="goal"><option value="lose">Lose weight</option><option value="keep">Maintain</option><option value="gain">Gain weight</option></select></label>
+    <label>Pace<select id="pace"><option value="275">Gentle (about 0.25 kg a week)</option><option value="550" selected>Steady (about 0.5 kg a week)</option><option value="825">Fast (about 0.75 kg a week)</option></select></label>
+    <p id="error" class="wide" hidden>Please fill in age, height and weight.</p>
+    <button class="wide" type="submit">Calculate</button>
+  </form>
+  <section id="result" hidden aria-live="polite">
+    <div class="small">Your daily target</div>
+    <div class="big"><span id="target"></span> <span style="font-size:20px;color:#b8bdb4">kcal a day</span></div>
+    <div class="macros">
+      <div><b id="protein"></b><span>Protein</span></div>
+      <div><b id="carbs"></b><span>Carbs</span></div>
+      <div><b id="fat"></b><span>Fat</span></div>
+    </div>
+    <div class="row" style="margin-top:14px"><span>Daily calories to stay the same (TDEE)</span><b id="tdee"></b></div>
+    <div class="row"><span>Resting energy (BMR)</span><b id="bmr"></b></div>
+    <p id="floor" class="warn" hidden>Your target was raised to a safe minimum. A faster pace than this is not a good idea without a doctor or dietitian.</p>
+  </section>
+  <div class="box">
+    <h2>Counting is the hard part</h2>
+    <p>Calori AI counts it for you: take one photo of your meal and see the calories and macros in seconds.</p>
+    <a class="cta" href="../get/?s=calc_en">Get Calori AI</a>
+  </div>
+  <h2>How it is calculated</h2>
+  <ul><li>Resting energy uses the Mifflin-St Jeor equation: 10 × weight (kg) + 6.25 × height (cm) − 5 × age, then +5 for men or −161 for women.</li><li>Daily calories multiply that by an activity factor between 1.2 (mostly sitting) and 1.9 (physical job).</li><li>A deficit of about 500 kcal a day is roughly 0.5 kg a week. The target never goes below 1,200 kcal for women or 1,500 kcal for men.</li><li>Macros: protein 1.8 g per kg of body weight when losing (1.6 g otherwise), fat 25% of calories, the rest carbs.</li></ul>
+  <h2>Common questions</h2>
+  <h3 style="font-size:17px;margin:18px 0 4px">How many calories should I eat to lose weight?</h3><p style="margin:0">Start from your daily calories (TDEE) and subtract 300 to 500. That is a pace of about 0.25 to 0.5 kg a week, which most people can keep up.</p><h3 style="font-size:17px;margin:18px 0 4px">What is a calorie deficit?</h3><p style="margin:0">Eating fewer calories than your body uses in a day. The gap is covered from stored energy.</p><h3 style="font-size:17px;margin:18px 0 4px">Is 1,200 calories a day too low?</h3><p style="margin:0">For most adults it is the lowest sensible level, and for many it is too low. This calculator does not go below 1,200 for women or 1,500 for men.</p>
+  <p class="small" style="margin-top:28px">This is an estimate for healthy adults, not medical advice. If you are pregnant, under 18, or have a health condition, talk to a doctor first.</p>
+  <p class="small"><a href="../privacy/" style="color:#b8bdb4">Privacy</a></p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  $('goal').addEventListener('change', function () { $('pace').disabled = this.value === 'keep'; });
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var age = parseFloat($('age').value), h = parseFloat($('height').value), w = parseFloat($('weight').value);
+    var ok = age >= 18 && age <= 90 && h >= 120 && h <= 230 && w >= 35 && w <= 300;
+    $('error').hidden = ok;
+    if (!ok) { $('result').hidden = true; return; }
+    var male = $('sex').value === 'm';
+    var bmr = 10 * w + 6.25 * h - 5 * age + (male ? 5 : -161);
+    var tdee = bmr * parseFloat($('activity').value);
+    var goal = $('goal').value, pace = parseFloat($('pace').value);
+    var target = goal === 'lose' ? tdee - pace : goal === 'gain' ? tdee + pace * 0.6 : tdee;
+    var floor = male ? 1500 : 1200, raised = false;
+    if (target < floor) { target = floor; raised = true; }
+    var protein = w * (goal === 'lose' ? 1.8 : 1.6);
+    var fat = target * 0.25 / 9;
+    var carbs = Math.max(0, (target - protein * 4 - fat * 9) / 4);
+    var n = function (x) { return Math.round(x).toLocaleString('en'); };
+    $('target').textContent = n(target);
+    $('tdee').textContent = n(tdee) + ' kcal';
+    $('bmr').textContent = n(bmr) + ' kcal';
+    $('protein').textContent = n(protein) + ' g';
+    $('carbs').textContent = n(carbs) + ' g';
+    $('fat').textContent = n(fat) + ' g';
+    $('floor').hidden = !raised;
+    $('result').hidden = false;
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+})();
+</script>
+</body>
+</html>

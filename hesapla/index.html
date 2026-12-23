@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalori Hesaplama: günlük kalori ihtiyacı, kalori açığı ve makrolar | Calori AI</title>
+<meta name="description" content="Ücretsiz kalori hesaplama. Günlük kalori ihtiyacını, kilo vermek için kalori açığını ve protein, karbonhidrat, yağ hedeflerini öğren.">
+<link rel="canonical" href="https://orkunhacilar.github.io/calori-legal/hesapla/">
+<link rel="alternate" hreflang="en" href="https://orkunhacilar.github.io/calori-legal/calculator/">
+<link rel="alternate" hreflang="tr" href="https://orkunhacilar.github.io/calori-legal/hesapla/">
+<meta property="og:title" content="Kalori Hesaplama: günlük kalori ihtiyacı, kalori açığı ve makrolar">
+<meta property="og:description" content="Ücretsiz kalori hesaplama. Günlük kalori ihtiyacını, kilo vermek için kalori açığını ve protein, karbonhidrat, yağ hedeflerini öğren.">
+<meta property="og:image" content="https://orkunhacilar.github.io/calori-legal/get/icon.png">
+<meta name="apple-itunes-app" content="app-id=6801797523">
+<link rel="icon" href="../get/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kilo vermek için günde kaç kalori almalıyım?", "acceptedAnswer": {"@type": "Answer", "text": "Günlük kalori ihtiyacından (TDEE) 300 ile 500 kalori çıkar. Bu, haftada yaklaşık 0,25 ile 0,5 kg demektir ve çoğu kişinin sürdürebildiği hızdır."}}, {"@type": "Question", "name": "Kalori açığı nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Vücudunun bir günde harcadığından daha az kalori almaktır. Aradaki fark depolanmış enerjiden karşılanır."}}, {"@type": "Question", "name": "Günde 1.200 kalori çok mu az?", "acceptedAnswer": {"@type": "Answer", "text": "Çoğu yetişkin için makul olan en düşük düzeydir, birçok kişi için de fazla düşüktür. Bu hesaplayıcı kadınlarda 1.200, erkeklerde 1.500 kalorinin altına inmez."}}]}</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f1110; color: #fff; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 20px 56px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  header img { width: 40px; height: 40px; border-radius: 10px; }
+  header b { font-size: 17px; }
+  header a { margin-left: auto; color: #b8bdb4; font-size: 14px; }
+  h1 { font-size: 32px; letter-spacing: -0.03em; margin: 0 0 8px; }
+  h2 { font-size: 21px; letter-spacing: -0.02em; margin: 36px 0 10px; }
+  p, li { color: #cfd3cc; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  label { display: block; font-size: 13px; color: #b8bdb4; }
+  .wide { grid-column: 1 / -1; }
+  input, select { width: 100%; margin-top: 6px; padding: 13px 12px; border-radius: 12px; border: 1px solid #2c2f31;
+                   background: #1c1e20; color: #fff; font: inherit; }
+  button, a.cta { display: block; width: 100%; padding: 15px; border: 0; border-radius: 14px; background: #c8f53c;
+                   color: #0f1110; font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+  #result { margin-top: 20px; padding: 18px; border-radius: 18px; background: #1c1e20; }
+  #result[hidden] { display: none; }
+  .big { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: #c8f53c; line-height: 1.1; }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #2c2f31; color: #cfd3cc; }
+  .row b { color: #fff; }
+  .macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .macros div { padding: 12px; border-radius: 12px; background: #0f1110; }
+  .macros b { display: block; font-size: 20px; }
+  .macros span, .small { font-size: 13px; color: #b8bdb4; }
+  .warn { margin-top: 12px; font-size: 14px; color: #ffd27a; }
+  .box { margin-top: 36px; padding: 20px; border-radius: 18px; background: #1c1e20; }
+  .box h2 { margin-top: 0; }
+  #error { color: #ff9b8a; font-size: 14px; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../get/icon.png" alt="Calori AI" width="40" height="40"><b>Calori AI</b>
+    <a href="../calculator/">English</a>
+  </header>
+  <h1>Kalori hesaplama</h1>
+  <p>Günlük kalori ihtiyacın, makul bir kalori açığı ve makroların tek adımda. Yazdıkların bu sayfadan dışarı çıkmaz.</p>
+  <form id="f" novalidate>
+    <label>Cinsiyet<select id="sex"><option value="f">Kadın</option><option value="m">Erkek</option></select></label>
+    <label>Yaş<input id="age" type="number" inputmode="numeric" min="18" max="90" placeholder="30"></label>
+    <label>Boy (cm)<input id="height" type="number" inputmode="decimal" min="120" max="230" placeholder="170"></label>
+    <label>Kilo (kg)<input id="weight" type="number" inputmode="decimal" min="35" max="300" placeholder="70"></label>
+    <label class="wide">Hareket<select id="activity">
+      <option value="1.2">Çoğunlukla oturarak</option><option value="1.375" selected>Hafif (haftada 1–3 antrenman)</option><option value="1.55">Orta (haftada 3–5 antrenman)</option>
+      <option value="1.725">Çok hareketli (haftada 6–7 antrenman)</option><option value="1.9">Bedensel iş ya da günde iki antrenman</option></select></label>
+    <label>Hedef<select id="goal"><option value="lose">Kilo vermek</option><option value="keep">Kilomu korumak</option><option value="gain">Kilo almak</option></select></label>
+    <label>Hız<select id="pace"><option value="275">Sakin (haftada yaklaşık 0,25 kg)</option><option value="550" selected>Dengeli (haftada yaklaşık 0,5 kg)</option><option value="825">Hızlı (haftada yaklaşık 0,75 kg)</option></select></label>
+    <p id="error" class="wide" hidden>Lütfen yaş, boy ve kiloyu doldur.</p>
+    <button class="wide" type="submit">Hesapla</button>
+  </form>
+  <section id="result" hidden aria-live="polite">
+    <div class="small">Günlük hedefin</div>
+    <div class="big"><span id="target"></span> <span style="font-size:20px;color:#b8bdb4">kcal günde</span></div>
+    <div class="macros">
+      <div><b id="protein"></b><span>Protein</span></div>
+      <div><b id="carbs"></b><span>Karbonhidrat</span></div>
+      <div><b id="fat"></b><span>Yağ</span></div>
+    </div>
+    <div class="row" style="margin-top:14px"><span>Kilonu korumak için günlük kalori (TDEE)</span><b id="tdee"></b></div>
+    <div class="row"><span>Dinlenirken harcanan enerji (BMR)</span><b id="bmr"></b></div>
+    <p id="floor" class="warn" hidden>Hedefin güvenli alt sınıra yükseltildi. Bundan hızlısı, doktor ya da diyetisyen olmadan iyi bir fikir değil.</p>
+  </section>
+  <div class="box">
+    <h2>Zor olan saymak</h2>
+    <p>Calori AI senin yerine sayar: yemeğinin fotoğrafını çek, kalorisini ve makrolarını saniyeler içinde gör.</p>
+    <a class="cta" href="../get/?s=calc_tr">Calori AI'ı indir</a>
+  </div>
+  <h2>Nasıl hesaplanıyor</h2>
+  <ul><li>Dinlenme enerjisi Mifflin-St Jeor denklemiyle bulunur: 10 × kilo (kg) + 6,25 × boy (cm) − 5 × yaş; erkeklerde +5, kadınlarda −161.</li><li>Günlük kalori, bunun 1,2 (çoğunlukla oturarak) ile 1,9 (bedensel iş) arasındaki bir hareket katsayısıyla çarpımıdır.</li><li>Günde yaklaşık 500 kcal açık, haftada kabaca 0,5 kg eder. Hedef kadınlarda 1.200, erkeklerde 1.500 kcal altına inmez.</li><li>Makrolar: kilo verirken kilo başına 1,8 g protein (diğer durumlarda 1,6 g), kalorinin %25'i yağ, kalanı karbonhidrat.</li></ul>
+  <h2>Sık sorulanlar</h2>
+  <h3 style="font-size:17px;margin:18px 0 4px">Kilo vermek için günde kaç kalori almalıyım?</h3><p style="margin:0">Günlük kalori ihtiyacından (TDEE) 300 ile 500 kalori çıkar. Bu, haftada yaklaşık 0,25 ile 0,5 kg demektir ve çoğu kişinin sürdürebildiği hızdır.</p><h3 style="font-size:17px;margin:18px 0 4px">Kalori açığı nedir?</h3><p style="margin:0">Vücudunun bir günde harcadığından daha az kalori almaktır. Aradaki fark depolanmış enerjiden karşılanır.</p><h3 style="font-size:17px;margin:18px 0 4px">Günde 1.200 kalori çok mu az?</h3><p style="margin:0">Çoğu yetişkin için makul olan en düşük düzeydir, birçok kişi için de fazla düşüktür. Bu hesaplayıcı kadınlarda 1.200, erkeklerde 1.500 kalorinin altına inmez.</p>
+  <p class="small" style="margin-top:28px">Bu, sağlıklı yetişkinler için bir tahmindir; tıbbi öneri değildir. Hamileysen, 18 yaşından küçüksen ya da bir sağlık sorunun varsa önce doktoruna danış.</p>
+  <p class="small"><a href="../privacy/" style="color:#b8bdb4">Privacy</a></p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  $('goal').addEventListener('change', function () { $('pace').disabled = this.value === 'keep'; });
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var age = parseFloat($('age').value), h = parseFloat($('height').value), w = parseFloat($('weight').value);
+    var ok = age >= 18 && age <= 90 && h >= 120 && h <= 230 && w >= 35 && w <= 300;
+    $('error').hidden = ok;
+    if (!ok) { $('result').hidden = true; return; }
+    var male = $('sex').value === 'm';
+    var bmr = 10 * w + 6.25 * h - 5 * age + (male ? 5 : -161);
+    var tdee = bmr * parseFloat($('activity').value);
+    var goal = $('goal').value, pace = parseFloat($('pace').value);
+    var target = goal === 'lose' ? tdee - pace : goal === 'gain' ? tdee + pace * 0.6 : tdee;
+    var floor = male ? 1500 : 1200, raised = false;
+    if (target < floor) { target = floor; raised = true; }
+    var protein = w * (goal === 'lose' ? 1.8 : 1.6);
+    var fat = target * 0.25 / 9;
+    var carbs = Math.max(0, (target - protein * 4 - fat * 9) / 4);
+    var n = function (x) { return Math.round(x).toLocaleString('tr'); };
+    $('target').textContent = n(target);
+    $('tdee').textContent = n(tdee) + ' kcal';
+    $('bmr').textContent = n(bmr) + ' kcal';
+    $('protein').textContent = n(protein) + ' g';
+    $('carbs').textContent = n(carbs) + ' g';
+    $('fat').textContent = n(fat) + ' g';
+    $('floor').hidden = !raised;
+    $('result').hidden = false;
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+})();
+</script>
+</body>
+</html>
